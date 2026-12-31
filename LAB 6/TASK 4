@@ -1,0 +1,40 @@
+#include <iostream>
+#include <chrono>
+#include "functions.h"
+using namespace std;
+using namespace std::chrono;
+
+int main() {
+    // Program 1: Binary to decimal
+    long long binary;
+    cout << "Enter a binary number: ";
+    cin >> binary;
+    cout << "Decimal: " << binaryToDecimal(binary) << endl;
+
+    // Program 2: Tower of Hanoi
+    int disks;
+    cout << "\nEnter number of disks: ";
+    cin >> disks;
+    if (disks < 1) {
+        cout << "Invalid number of disks!" << endl;
+        return 1;
+    }
+    long long moves = hanoi(disks, 'A', 'C', 'B');
+    cout << "Total moves: " << moves << endl;
+
+    // Program 3: Fibonacci running time
+    int n = 40;
+    auto t1 = steady_clock::now();
+    long long r1 = fibRecursive(n);
+    auto t2 = steady_clock::now();
+    long long r2 = fibIterative(n);
+    auto t3 = steady_clock::now();
+
+    cout << "\nFibonacci of " << n << endl;
+    cout << "Recursive: " << r1 << "  time: "
+         << duration<double, micro>(t2 - t1).count() << " microseconds" << endl;
+    cout << "Iterative: " << r2 << "  time: "
+         << duration<double, micro>(t3 - t2).count() << " microseconds" << endl;
+
+    return 0;
+}
