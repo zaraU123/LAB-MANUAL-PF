@@ -1,0 +1,23 @@
+// Task 1: Swap two numbers using pointers
+#include <iostream>
+using namespace std;
+
+void swapNumbers(int* a, int* b) {
+    int temp = *a;   // save the value that a points to
+    *a = *b;
+    *b = temp;
+}
+
+int main() {
+    int x, y;
+    cout << "Enter two numbers: ";
+    if (!(cin >> x >> y)) {
+        cout << "Invalid input.\n";
+        return 1;
+    }
+
+    cout << "Before swap: x = " << x << ", y = " << y << "\n";
+    swapNumbers(&x, &y);   // pass the addresses, not the values
+    cout << "After swap:  x = " << x << ", y = " << y << "\n";
+    return 0;
+}
