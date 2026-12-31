@@ -1,0 +1,15 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "**********" << endl    // ERROR: yahan ; nahi hai
+    cout << "**********" << endl;
+    cout << "**********" << endl;
+    cout << "**********" << endl;
+    cout << "**********" << endl;
+
+    return 0;
+}
+// Compiler error: expected ';' before 'cout'
+// Cause: har statement ke end par ; lagana zaroori hai
+// Fix:   cout << "**********" << endl;
