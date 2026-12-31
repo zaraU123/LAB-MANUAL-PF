@@ -1,0 +1,37 @@
+// Task 2: Find the maximum element of an array using only pointer arithmetic
+#include <iostream>
+using namespace std;
+
+// size must be at least 1
+int findMax(const int* arr, int size) {
+    const int* end = arr + size;   // one past the last element
+    int max = *arr;                // start with the first element
+
+    for (const int* p = arr + 1; p < end; p++)   // p++ moves to the next element
+        if (*p > max)
+            max = *p;
+
+    return max;
+}
+
+int main() {
+    const int MAX_SIZE = 100;
+    int arr[MAX_SIZE];
+    int size;
+
+    cout << "How many numbers (1 to " << MAX_SIZE << ")? ";
+    if (!(cin >> size) || size < 1 || size > MAX_SIZE) {
+        cout << "Invalid size.\n";
+        return 1;
+    }
+
+    cout << "Enter " << size << " number(s): ";
+    for (int* p = arr; p < arr + size; p++)
+        if (!(cin >> *p)) {
+            cout << "Invalid input.\n";
+            return 1;
+        }
+
+    cout << "Maximum element: " << findMax(arr, size) << "\n";
+    return 0;
+}
