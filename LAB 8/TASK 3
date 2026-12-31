@@ -1,0 +1,35 @@
+// Task 3: Check whether a string is a palindrome, ignoring case and spaces
+#include <iostream>
+#include <string>
+#include <cctype>
+using namespace std;
+
+bool isPalindrome(const string& text) {
+    // Copy the text without spaces, in lowercase
+    string cleaned = "";
+    for (unsigned char ch : text)
+        if (!isspace(ch))
+            cleaned += tolower(ch);
+
+    // Compare characters from both ends
+    int left = 0, right = (int)cleaned.length() - 1;
+    while (left < right) {
+        if (cleaned[left] != cleaned[right])
+            return false;
+        left++;
+        right--;
+    }
+    return true;
+}
+
+int main() {
+    string text;
+    cout << "Enter a string: ";
+    getline(cin, text);   // getline also reads the spaces
+
+    if (isPalindrome(text))
+        cout << "\"" << text << "\" is a palindrome.\n";
+    else
+        cout << "\"" << text << "\" is not a palindrome.\n";
+    return 0;
+}
