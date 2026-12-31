@@ -1,0 +1,21 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    const double SQ_METERS_PER_KANAL = 505.857;
+    double length, width;
+
+    cout << "Enter length of field in meters: ";
+    cin >> length;
+
+    cout << "Enter width of field in meters: ";
+    cin >> width;
+
+    double area = length * width;
+    double kanals = area / SQ_METERS_PER_KANAL;
+
+    cout << "Area in square meters: " << area << endl;
+    cout << "Area in kanals: " << kanals << endl;
+
+    return 0;
+}
