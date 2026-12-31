@@ -1,0 +1,49 @@
+#include <iostream>
+using namespace std;
+
+bool isValidMarks(int marks)
+{
+    return marks >= 0 && marks <= 100;
+}
+
+int grade_points(int marks)
+{
+    if (!isValidMarks(marks))
+        return -1;
+
+    if (marks >= 85)
+        return 4;
+    else if (marks >= 70)
+        return 3;
+    else if (marks >= 50)
+        return 2;
+    else if (marks >= 40)
+        return 1;
+    else
+        return 0;
+}
+
+void displayResult(int marks)
+{
+    if (!isValidMarks(marks))
+    {
+        cout << "Invalid marks!" << endl;
+        return;
+    }
+
+    cout << "Marks: " << marks << endl;
+    cout << "Grade Points: "
+         << grade_points(marks) << endl;
+}
+
+int main()
+{
+    int marks;
+
+    cout << "Enter marks: ";
+    cin >> marks;
+
+    displayResult(marks);
+
+    return 0;
+}
