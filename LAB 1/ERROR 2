@@ -1,0 +1,15 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    cuot << "**********" << endl;   // ERROR: cout ki jagah cuot likha hai
+    cout << "**********" << endl;
+    cout << "**********" << endl;
+    cout << "**********" << endl;
+    cout << "**********" << endl;
+
+    return 0;
+}
+// Compiler error: 'cuot' was not declared in this scope
+// Cause: compiler cuot naam ki kisi cheez ko nahi janta
+// Fix:   cout << "**********" << endl;
