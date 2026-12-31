@@ -1,0 +1,43 @@
+// Task 3: Count lines, words, and characters in a text file
+#include <iostream>
+#include <fstream>
+#include <string>
+#include <cctype>
+using namespace std;
+
+int main() {
+    string filename;
+    cout << "Enter file name: ";
+    getline(cin, filename);
+
+    ifstream in(filename);
+    if (!in) {
+        cout << "Could not open " << filename << ".\n";
+        return 1;
+    }
+
+    long lines = 0, words = 0, characters = 0;
+    bool inWord = false;
+    char ch, last = '\n';
+
+    while (in.get(ch)) {
+        characters++;               // includes spaces and newlines
+        if (ch == '\n')
+            lines++;
+
+        if (isspace((unsigned char)ch)) {
+            inWord = false;
+        } else if (!inWord) {       // first letter of a new word
+            inWord = true;
+            words++;
+        }
+        last = ch;
+    }
+    if (last != '\n')               // last line may not end with a newline
+        lines++;
+
+    cout << "Lines: " << lines << "\n";
+    cout << "Words: " << words << "\n";
+    cout << "Characters: " << characters << "\n";
+    return 0;
+}
