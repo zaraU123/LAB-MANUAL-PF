@@ -1,0 +1,55 @@
+// Task 2: Read two matrices from the user, check dimensions, and multiply them
+#include <iostream>
+using namespace std;
+
+const int MAX = 10;   // largest allowed number of rows or columns
+
+// Reads rows x cols numbers; returns false if the input is not a number
+bool readMatrix(char name, double m[MAX][MAX], int rows, int cols) {
+    cout << "Enter matrix " << name << " (" << rows << " x " << cols << "):\n";
+    for (int i = 0; i < rows; i++)
+        for (int j = 0; j < cols; j++)
+            if (!(cin >> m[i][j]))
+                return false;
+    return true;
+}
+
+int main() {
+    int r1, c1, r2, c2;
+
+    cout << "Enter rows and columns of matrix A: ";
+    cin >> r1 >> c1;
+    cout << "Enter rows and columns of matrix B: ";
+    cin >> r2 >> c2;
+
+    if (!cin || r1 < 1 || c1 < 1 || r2 < 1 || c2 < 1 ||
+        r1 > MAX || c1 > MAX || r2 > MAX || c2 > MAX) {
+        cout << "Invalid size. Use whole numbers from 1 to " << MAX << ".\n";
+        return 1;
+    }
+
+    // Columns of A must equal rows of B
+    if (c1 != r2) {
+        cout << "Cannot multiply: A has " << c1 << " column(s) but B has "
+             << r2 << " row(s).\n";
+        return 1;
+    }
+
+    double a[MAX][MAX], b[MAX][MAX];
+    if (!readMatrix('A', a, r1, c1) || !readMatrix('B', b, r2, c2)) {
+        cout << "Invalid input. Please enter numbers only.\n";
+        return 1;
+    }
+
+    cout << "Result (" << r1 << " x " << c2 << "):\n";
+    for (int i = 0; i < r1; i++) {
+        for (int j = 0; j < c2; j++) {
+            double sum = 0;
+            for (int k = 0; k < c1; k++)
+                sum += a[i][k] * b[k][j];
+            cout << sum << "\t";
+        }
+        cout << "\n";
+    }
+    return 0;
+}
