@@ -1,0 +1,38 @@
+#include <iostream>
+#include <chrono>
+using namespace std;
+using namespace std::chrono;
+
+long long fibRecursive(int n) {
+    if (n <= 1)
+        return n;
+    return fibRecursive(n - 1) + fibRecursive(n - 2);
+}
+
+long long fibIterative(int n) {
+    long long a = 0, b = 1;
+    for (int i = 1; i <= n; i++) {
+        long long next = a + b;
+        a = b;
+        b = next;
+    }
+    return a;
+}
+
+int main() {
+    for (int n = 10; n <= 40; n += 10) {
+        auto t1 = steady_clock::now();
+        long long r1 = fibRecursive(n);
+        auto t2 = steady_clock::now();
+        long long r2 = fibIterative(n);
+        auto t3 = steady_clock::now();
+
+        cout << "n = " << n << endl;
+        cout << "  Recursive: " << r1 << "  time: "
+             << duration<double, micro>(t2 - t1).count() << " microseconds" << endl;
+        cout << "  Iterative: " << r2 << "  time: "
+             << duration<double, micro>(t3 - t2).count() << " microseconds" << endl;
+    }
+
+    return 0;
+}
