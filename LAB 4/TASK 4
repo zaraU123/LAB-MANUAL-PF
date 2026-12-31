@@ -1,0 +1,33 @@
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+int main() {
+    srand(time(0));
+    int secret = rand() % 100 + 1;
+    int guess;
+    bool won = false;
+
+    cout << "Guess the number between 1 and 100. You have 7 attempts." << endl;
+
+    for (int attempt = 1; attempt <= 7; attempt++) {
+        cout << "Attempt " << attempt << ": ";
+        cin >> guess;
+
+        if (guess == secret) {
+            cout << "Correct! You won in " << attempt << " attempts." << endl;
+            won = true;
+            break;
+        } else if (guess > secret) {
+            cout << "Too high!" << endl;
+        } else {
+            cout << "Too low!" << endl;
+        }
+    }
+
+    if (!won)
+        cout << "You lost! The number was " << secret << endl;
+
+    return 0;
+}
