@@ -1,0 +1,43 @@
+// Task 4: Copy one file to another, converting text to uppercase
+#include <iostream>
+#include <fstream>
+#include <string>
+#include <cctype>
+using namespace std;
+
+int main() {
+    string source, destination;
+    cout << "Enter source file name: ";
+    getline(cin, source);
+    cout << "Enter destination file name: ";
+    getline(cin, destination);
+
+    // Opening the same file for writing would erase it before it is read
+    if (source == destination) {
+        cout << "Source and destination must be different files.\n";
+        return 1;
+    }
+
+    ifstream in(source);
+    if (!in) {
+        cout << "Could not open " << source << ".\n";
+        return 1;
+    }
+    ofstream out(destination);   // replaces the file if it already exists
+    if (!out) {
+        cout << "Could not create " << destination << ".\n";
+        return 1;
+    }
+
+    char ch;
+    while (in.get(ch))
+        out.put(toupper((unsigned char)ch));
+
+    out.close();
+    if (!out) {
+        cout << "Could not save " << destination << ".\n";
+        return 1;
+    }
+    cout << "Copied " << source << " to " << destination << " in uppercase.\n";
+    return 0;
+}
