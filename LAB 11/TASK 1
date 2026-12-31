@@ -1,0 +1,36 @@
+// Task 1: Append a daily temperature reading to a log file with a timestamp
+#include <iostream>
+#include <fstream>
+#include <ctime>
+using namespace std;
+
+int main() {
+    double temperature;
+    cout << "Enter today's temperature (Celsius): ";
+    if (!(cin >> temperature)) {
+        cout << "Invalid temperature.\n";
+        return 1;
+    }
+
+    // Current date and time as text, e.g. 2026-12-31 23:30:00
+    time_t now = time(nullptr);
+    char timestamp[20];
+    strftime(timestamp, sizeof(timestamp), "%Y-%m-%d %H:%M:%S", localtime(&now));
+
+    // ios::app adds to the end of the file and keeps the old readings
+    ofstream log("temperature_log.txt", ios::app);
+    if (!log) {
+        cout << "Could not open temperature_log.txt.\n";
+        return 1;
+    }
+
+    log << timestamp << "  " << temperature << " C\n";
+    log.close();
+    if (!log) {
+        cout << "Could not save the reading.\n";
+        return 1;
+    }
+
+    cout << "Saved: " << timestamp << "  " << temperature << " C\n";
+    return 0;
+}
