@@ -1,0 +1,26 @@
+#include <iostream>
+using namespace std;
+
+int number = 100;    // global variable
+
+void show() {
+    cout << "Inside show(): " << number << endl;
+}
+
+int main() {
+    int number = 50;    // local variable
+
+    cout << "Local number: " << number << endl;
+    cout << "Global number: " << ::number << endl;
+
+    {
+        int number = 10;    // exists only inside this block
+        cout << "Inside block: " << number << endl;
+    }
+
+    cout << "After block: " << number << endl;
+
+    show();
+
+    return 0;
+}
