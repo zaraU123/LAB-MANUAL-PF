@@ -1,0 +1,26 @@
+#include <iostream>
+using namespace std;
+
+void divide(int dividend, int divisor, int &quotient, int &remainder) {
+    quotient = dividend / divisor;
+    remainder = dividend % divisor;
+}
+
+int main() {
+    int a, b, q, r;
+
+    cout << "Enter dividend and divisor: ";
+    cin >> a >> b;
+
+    if (b == 0) {
+        cout << "Error: cannot divide by zero!" << endl;
+        return 1;
+    }
+
+    divide(a, b, q, r);
+
+    cout << "Quotient: " << q << endl;
+    cout << "Remainder: " << r << endl;
+
+    return 0;
+}
