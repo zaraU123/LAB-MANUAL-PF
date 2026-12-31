@@ -1,0 +1,26 @@
+// Task 4: Count the frequency of each letter in a paragraph
+#include <iostream>
+#include <string>
+#include <cctype>
+using namespace std;
+
+int main() {
+    string paragraph;
+    cout << "Enter a paragraph: ";
+    getline(cin, paragraph);
+
+    int counts[26] = {0};   // counts[0] is for 'a', counts[25] is for 'z'
+
+    for (char c : paragraph) {
+        char ch = tolower((unsigned char)c);   // 'A' and 'a' count as the same
+        if (ch >= 'a' && ch <= 'z')            // skip spaces, digits, punctuation
+            counts[ch - 'a']++;
+    }
+
+    cout << "Letter frequencies:\n";
+    for (int i = 0; i < 26; i++)
+        if (counts[i] > 0)
+            cout << char('a' + i) << ": " << counts[i] << "\t"
+                 << string(counts[i], '*') << "\n";
+    return 0;
+}
