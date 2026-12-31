@@ -1,0 +1,33 @@
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int total = 100;
+    int students = 0;
+
+    if (students == 0)
+    {
+        cout << "Run-time error prevented: "
+             << "division by zero!" << endl;
+    }
+    else
+    {
+        cout << total / students;
+    }
+
+    int marks = 80;
+    int grade;
+
+    // Logical error example
+    if (marks > 85)
+        grade = 4;
+    else
+        grade = 3;
+
+    cout << "Logical error example:" << endl;
+    cout << "Marks = " << marks << endl;
+    cout << "Grade = " << grade << endl;
+
+    return 0;
+}
