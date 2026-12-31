@@ -1,0 +1,15 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "********** << endl;    // ERROR: closing " nahi hai
+    cout << "**********" << endl;
+    cout << "**********" << endl;
+    cout << "**********" << endl;
+    cout << "**********" << endl;
+
+    return 0;
+}
+// Compiler error: missing terminating " character
+// Cause: string shuru hui lekin band nahi hui
+// Fix:   cout << "**********" << endl;
