@@ -1,0 +1,153 @@
+// Farmer records using structures
+// Task 1: Find all farmers in a given district
+// Task 2: Compute the total and average land holding
+// Task 3: Nested structure for registration date; print farmers registered in 2026
+// Task 4: Update a record by ID
+#include <iostream>
+#include <string>
+#include <cctype>
+using namespace std;
+
+struct Date {
+    int day, month, year;
+};
+
+struct Farmer {
+    int id;
+    string name;
+    string district;
+    double land;       // in acres
+    Date registered;   // nested structure (Task 3)
+};
+
+string toLower(string s) {
+    for (char& c : s)
+        c = tolower((unsigned char)c);
+    return s;
+}
+
+void printFarmer(const Farmer& f) {
+    cout << "ID: " << f.id << " | " << f.name << " | " << f.district << " | "
+         << f.land << " acres | Registered: " << f.registered.day << "/"
+         << f.registered.month << "/" << f.registered.year << "\n";
+}
+
+// Task 1
+void findByDistrict(const Farmer farmers[], int n, const string& district) {
+    bool found = false;
+    for (int i = 0; i < n; i++)
+        if (toLower(farmers[i].district) == toLower(district)) {
+            printFarmer(farmers[i]);
+            found = true;
+        }
+    if (!found)
+        cout << "No farmers found in " << district << ".\n";
+}
+
+// Task 2
+void showLandSummary(const Farmer farmers[], int n) {
+    double total = 0;
+    for (int i = 0; i < n; i++)
+        total += farmers[i].land;
+    cout << "Total land: " << total << " acres\n";
+    cout << "Average land: " << total / n << " acres\n";
+}
+
+// Task 3
+void printRegisteredIn(const Farmer farmers[], int n, int year) {
+    bool found = false;
+    for (int i = 0; i < n; i++)
+        if (farmers[i].registered.year == year) {   // member of the nested structure
+            printFarmer(farmers[i]);
+            found = true;
+        }
+    if (!found)
+        cout << "No farmers registered in " << year << ".\n";
+}
+
+// Task 4
+void updateById(Farmer farmers[], int n, int id) {
+    for (int i = 0; i < n; i++) {
+        if (farmers[i].id != id)
+            continue;
+
+        cout << "Current record:\n";
+        printFarmer(farmers[i]);
+
+        Farmer updated = farmers[i];   // change a copy, save only if input is valid
+        cout << "New name: ";
+        getline(cin, updated.name);
+        cout << "New district: ";
+        getline(cin, updated.district);
+        cout << "New land (acres): ";
+        bool ok = bool(cin >> updated.land);
+        cin.clear();
+        cin.ignore(10000, '\n');
+
+        if (!ok || updated.land < 0 || updated.name.empty() || updated.district.empty()) {
+            cout << "Invalid input. Record not changed.\n";
+            return;
+        }
+        farmers[i] = updated;
+        cout << "Record updated:\n";
+        printFarmer(farmers[i]);
+        return;
+    }
+    cout << "No farmer found with ID " << id << ".\n";
+}
+
+int main() {
+    // Sample data
+    Farmer farmers[] = {
+        {101, "Ali Khan",     "Multan",     12.5, {15, 3, 2026}},
+        {102, "Ahmed Raza",   "Faisalabad",  8,   {20, 7, 2025}},
+        {103, "Fatima Bibi",  "Multan",      5.5, {10, 1, 2026}},
+        {104, "Bilal Hussain", "Larkana",   20,   {5, 11, 2024}},
+        {105, "Sana Malik",   "Faisalabad", 14,   {28, 9, 2026}}
+    };
+    const int n = sizeof(farmers) / sizeof(farmers[0]);
+
+    while (true) {
+        cout << "\n1. Find farmers by district\n"
+             << "2. Total and average land\n"
+             << "3. Farmers registered in 2026\n"
+             << "4. Update a record by ID\n"
+             << "5. Exit\n"
+             << "Choice: ";
+
+        int choice;
+        bool ok = bool(cin >> choice);
+        if (cin.eof())
+            break;
+        cin.clear();
+        cin.ignore(10000, '\n');   // remove the rest of the line before getline
+        if (!ok)
+            choice = 0;
+
+        if (choice == 1) {
+            string district;
+            cout << "Enter district: ";
+            getline(cin, district);
+            findByDistrict(farmers, n, district);
+        } else if (choice == 2) {
+            showLandSummary(farmers, n);
+        } else if (choice == 3) {
+            printRegisteredIn(farmers, n, 2026);
+        } else if (choice == 4) {
+            int id;
+            cout << "Enter ID: ";
+            bool validId = bool(cin >> id);
+            cin.clear();
+            cin.ignore(10000, '\n');
+            if (validId)
+                updateById(farmers, n, id);
+            else
+                cout << "Invalid ID.\n";
+        } else if (choice == 5) {
+            break;
+        } else {
+            cout << "Please choose 1 to 5.\n";
+        }
+    }
+    return 0;
+}
