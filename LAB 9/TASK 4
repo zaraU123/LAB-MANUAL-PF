@@ -1,0 +1,36 @@
+// Task 4: Demonstrate a dangling pointer and how to avoid it
+//
+// A dangling pointer holds the address of memory that is no longer valid.
+// Reading or writing through it is undefined behaviour: the program may crash,
+// print garbage, or seem to work. So the unsafe line below is commented out.
+#include <iostream>
+#include <memory>
+using namespace std;
+
+int main() {
+    // --- The problem ---
+    int* p = new int(42);
+    cout << "Before delete: *p = " << *p << "\n";
+
+    delete p;   // the memory is gone, but p still holds the old address
+    cout << "After delete: p is now a dangling pointer.\n";
+    // cout << *p;   // WRONG: undefined behaviour
+
+    // --- Fix 1: set the pointer to nullptr straight after delete ---
+    p = nullptr;
+    if (p == nullptr)
+        cout << "Fix 1: p is nullptr, so we know not to use it.\n";
+
+    // --- Fix 2: use a smart pointer, which frees the memory by itself ---
+    {
+        unique_ptr<int> sp(new int(99));
+        cout << "Fix 2: *sp = " << *sp << "\n";
+    }   // memory is freed here, and sp no longer exists, so it cannot be misused
+
+    // Other common causes:
+    // - Returning the address of a local variable from a function.
+    //   Fix: return the value itself.
+    // - Two pointers to the same memory: after deleting through one, the other
+    //   is still dangling. Fix: set both to nullptr, or use shared_ptr.
+    return 0;
+}
