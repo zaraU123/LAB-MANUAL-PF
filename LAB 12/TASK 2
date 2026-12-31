@@ -1,0 +1,38 @@
+#include <iostream>
+#include <cassert>
+using namespace std;
+
+int grade_points(int marks)
+{
+    if (marks < 0 || marks > 100)
+        return -1;
+
+    if (marks >= 85)
+        return 4;
+    else if (marks >= 70)
+        return 3;
+    else if (marks >= 50)
+        return 2;
+    else if (marks >= 40)
+        return 1;
+    else
+        return 0;
+}
+
+int main()
+{
+    assert(grade_points(85) == 4);
+    assert(grade_points(100) == 4);
+    assert(grade_points(70) == 3);
+    assert(grade_points(84) == 3);
+    assert(grade_points(50) == 2);
+    assert(grade_points(69) == 2);
+    assert(grade_points(40) == 1);
+    assert(grade_points(49) == 1);
+    assert(grade_points(39) == 0);
+    assert(grade_points(101) == -1);
+
+    cout << "All 10 test cases passed!" << endl;
+
+    return 0;
+}
