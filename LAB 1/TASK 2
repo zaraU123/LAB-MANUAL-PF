@@ -1,0 +1,46 @@
+// Name: [Your Name]   Roll No: [Your Roll No]
+// Q1: Hostel electricity meter (while loop with sentinel -1)
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+// Reads one number; non-numeric input is treated as an invalid (-2) reading.
+double readUnits() {
+    double x;
+    cout << "Enter units (-1 to stop): ";
+    if (!(cin >> x)) {
+        cin.clear();
+        cin.ignore(10000, '\n');
+        return -2;
+    }
+    return x;
+}
+
+int main() {
+    double total = 0, highest = 0;
+    int days = 0, daysAbove10 = 0;
+
+    double units = readUnits();
+    while (units != -1) {                 // sentinel controls the loop
+        if (units < 0) {
+            cout << "Invalid reading. Enter 0 or more, or -1 to stop.\n";
+        } else {
+            days++;
+            total += units;
+            if (units > highest) highest = units;
+            if (units > 10) daysAbove10++;
+        }
+        units = readUnits();
+    }
+
+    if (days == 0) {
+        cout << "No readings entered\n";
+    } else {
+        cout << fixed << setprecision(2);
+        cout << "Days recorded: " << days << " Total: " << total
+             << " Average: " << total / days << "\n";
+        cout << "Highest: " << highest
+             << " Days above 10 units: " << daysAbove10 << "\n";
+    }
+    return 0;
+}
