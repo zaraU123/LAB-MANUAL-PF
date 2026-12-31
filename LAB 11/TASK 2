@@ -1,0 +1,92 @@
+// Task 2: Read a CSV of student marks and write a report file with grades
+//
+// students.csv format (each subject is out of 100):
+//   Roll,Name,Math,Physics,English
+//   1,Ali Khan,85,90,78
+#include <iostream>
+#include <fstream>
+#include <sstream>
+#include <iomanip>
+#include <string>
+using namespace std;
+
+const int SUBJECTS = 3;
+
+string getGrade(double average) {
+    if (average >= 80) return "A";
+    if (average >= 70) return "B";
+    if (average >= 60) return "C";
+    if (average >= 50) return "D";
+    return "F";
+}
+
+// Splits one CSV line; returns false if marks are missing or invalid
+bool parseLine(const string& line, string& roll, string& name, double& total) {
+    stringstream ss(line);
+    if (!getline(ss, roll, ',') || !getline(ss, name, ','))
+        return false;
+
+    total = 0;
+    for (int i = 0; i < SUBJECTS; i++) {
+        string text;
+        if (!getline(ss, text, ','))
+            return false;
+        stringstream number(text);
+        double mark;
+        if (!(number >> mark) || !(number >> ws).eof() || mark < 0 || mark > 100)
+            return false;
+        total += mark;
+    }
+    string extra;
+    return !getline(ss, extra);   // extra columns are an error too
+}
+
+int main() {
+    ifstream in("students.csv");
+    if (!in) {
+        cout << "Could not open students.csv. Keep it in the program's folder.\n";
+        return 1;
+    }
+    ofstream out("report.txt");
+    if (!out) {
+        cout << "Could not create report.txt.\n";
+        return 1;
+    }
+
+    out << left << setw(8) << "Roll" << setw(20) << "Name" << setw(10) << "Total"
+        << setw(10) << "Average" << "Grade\n";
+    out << string(53, '-') << "\n";
+    out << fixed << setprecision(1);
+
+    string line;
+    getline(in, line);   // skip the heading row
+    int lineNumber = 1, count = 0;
+
+    while (getline(in, line)) {
+        lineNumber++;
+        if (!line.empty() && line.back() == '\r')   // Windows line ending
+            line.pop_back();
+        if (line.empty())
+            continue;
+
+        string roll, name;
+        double total;
+        if (!parseLine(line, roll, name, total)) {
+            cout << "Skipped line " << lineNumber << " (invalid data): " << line << "\n";
+            continue;
+        }
+
+        double average = total / SUBJECTS;
+        out << setw(8) << roll << setw(20) << name << setw(10) << total
+            << setw(10) << average << getGrade(average) << "\n";
+        count++;
+    }
+
+    out.close();
+    if (!out) {
+        cout << "Could not save report.txt.\n";
+        return 1;
+    }
+    cout << "report.txt written for " << count << " student(s).\n";
+    return 0;
+}
