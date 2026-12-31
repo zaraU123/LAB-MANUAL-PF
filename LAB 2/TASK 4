@@ -1,0 +1,13 @@
+#include <iostream>
+#include <climits>
+using namespace std;
+
+int main() {
+    int number = INT_MAX;
+    cout << "INT_MAX: " << number << endl;
+
+    number = number + 1;    // overflow happens here
+    cout << "INT_MAX + 1: " << number << endl;
+
+    return 0;
+}
